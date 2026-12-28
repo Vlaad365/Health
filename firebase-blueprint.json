@@ -1,0 +1,441 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User health profile and daily targets.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "stepGoal": { "type": "integer", "description": "Daily step goal" },
+        "waterGoalMl": { "type": "integer", "description": "Daily water goal in ml" },
+        "calorieGoal": { "type": "integer", "description": "Daily calorie intake goal" },
+        "sleepGoalMinutes": { "type": "integer", "description": "Daily sleep goal in minutes" },
+        "targetWeightKg": { "type": "number", "description": "Target body weight in kg" },
+        "cycleLengthDays": { "type": "integer", "description": "Average cycle length in days" },
+        "periodLengthDays": { "type": "integer", "description": "Average menstruation length in days" },
+        "cycleTrackingEnabled": { "type": "boolean", "description": "Whether cycle tracking tab/cards are enabled" },
+        "stepSensorEnabled": { "type": "boolean", "description": "Whether device step sensor is enabled" },
+        "heightCm": { "type": "number", "description": "Optional height in cm for BMI calculation" },
+        "birthYear": { "type": "integer", "description": "Optional birth year" },
+        "biologicalSex": { "type": "string", "enum": ["MALE", "FEMALE", "OTHER"] },
+        "targetBodyFatPct": { "type": "number" },
+        "targetRestingHr": { "type": "integer" },
+        "targetFiberGrams": { "type": "integer" },
+        "targetSugarGrams": { "type": "integer" },
+        "maxCaffeineMg": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "stepGoal",
+        "waterGoalMl",
+        "calorieGoal",
+        "sleepGoalMinutes",
+        "targetWeightKg",
+        "cycleLengthDays",
+        "periodLengthDays",
+        "cycleTrackingEnabled",
+        "stepSensorEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Daily steps and workout session entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "yyyy-MM-dd" },
+        "steps": { "type": "integer" },
+        "workoutType": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "caloriesBurned": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "steps", "workoutType", "durationMinutes", "caloriesBurned", "createdAt", "updatedAt"]
+    },
+    "SleepLog": {
+      "title": "SleepLog",
+      "description": "Daily sleep duration and quality log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "yyyy-MM-dd" },
+        "bedTime": { "type": "string" },
+        "wakeTime": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "quality": { "type": "integer" },
+        "deepMinutes": { "type": "integer" },
+        "lightMinutes": { "type": "integer" },
+        "remMinutes": { "type": "integer" },
+        "awakeMinutes": { "type": "integer" },
+        "latencyMinutes": { "type": "integer" },
+        "awakeningsCount": { "type": "integer" },
+        "napMinutes": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "bedTime", "wakeTime", "durationMinutes", "quality", "createdAt", "updatedAt"]
+    },
+    "WaterLog": {
+      "title": "WaterLog",
+      "description": "Single water intake record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "yyyy-MM-dd" },
+        "amountMl": { "type": "integer" },
+        "timeLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "amountMl", "timeLabel", "createdAt", "updatedAt"]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Meal and macronutrient log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string", "description": "yyyy-MM-dd" },
+        "mealType": { "type": "string", "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"] },
+        "title": { "type": "string" },
+        "calories": { "type": "integer" },
+        "proteinGrams": { "type": "integer" },
+        "fatGrams": { "type": "integer" },
+        "carbsGrams": { "type": "integer" },
+        "fiberGrams": { "type": "integer" },
+        "sugarGrams": { "type": "integer" },
+        "sodiumMg": { "type": "integer" },
+        "saturatedFatGrams": { "type": "number" },
+        "omega3Grams": { "type": "number" },
+        "transFatGrams": { "type": "number" },
+        "cholesterolMg": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "mealType", "title", "calories", "proteinGrams", "fatGrams", "carbsGrams", "createdAt", "updatedAt"]
+    },
+    "Medication": {
+      "title": "Medication",
+      "description": "Medication or vitamin schedule item with multi-dose times, meal timing, course tracking, stock count, and pause state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "dosage": { "type": "string" },
+        "form": { "type": "string", "enum": ["TABLET", "CAPSULE", "DROPS", "SPRAY", "SYRUP", "POWDER", "INJECTION", "OTHER"] },
+        "mealTiming": { "type": "string", "enum": ["BEFORE_MEAL", "WITH_MEAL", "AFTER_MEAL", "ANYTIME"] },
+        "scheduleType": { "type": "string", "enum": ["SCHEDULED", "AS_NEEDED"] },
+        "scheduleSlot": { "type": "string", "enum": ["MORNING", "AFTERNOON", "EVENING", "BEDTIME", "AS_NEEDED"] },
+        "doseTimes": { "type": "array", "description": "Up to 8 HH:mm dose times per day" },
+        "doseUnitsPerIntake": { "type": "number", "description": "Units deducted per intake (e.g. 0.5, 1, 2)" },
+        "courseDays": { "type": "integer", "description": "Optional treatment course duration in days" },
+        "startDateKey": { "type": "string", "description": "Optional yyyy-MM-dd start date of course" },
+        "stockRemaining": { "type": "number", "description": "Optional remaining pill/unit stock count" },
+        "lowStockThreshold": { "type": "number", "description": "Optional refill warning threshold" },
+        "reminderHour": { "type": "integer" },
+        "reminderMinute": { "type": "integer" },
+        "reminderEnabled": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "paused": { "type": "boolean" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "dosage", "scheduleSlot", "reminderHour", "reminderMinute", "reminderEnabled", "active", "createdAt", "updatedAt"]
+    },
+    "MedicationIntake": {
+      "title": "MedicationIntake",
+      "description": "Per-dose medication intake or skip log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "medicationId": { "type": "string" },
+        "medicationName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "doseTime": { "type": "string", "description": "Scheduled HH:mm slot or PRN" },
+        "status": { "type": "string", "enum": ["TAKEN", "SKIPPED", "PENDING"] },
+        "skipReason": { "type": "string" },
+        "unitsTaken": { "type": "number" },
+        "taken": { "type": "boolean" },
+        "takenTimeLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "medicationId", "medicationName", "dateKey", "taken", "takenTimeLabel", "createdAt", "updatedAt"]
+    },
+    "BodyMetric": {
+      "title": "BodyMetric",
+      "description": "Vitals (pulse, resting HR, BP, SpO2, temp, respiratory rate, glucose, HRV, VO2max), body composition, and full body circumferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "heartRateBpm": { "type": "integer" },
+        "restingHeartRateBpm": { "type": "integer" },
+        "systolicMmHg": { "type": "integer" },
+        "diastolicMmHg": { "type": "integer" },
+        "spo2Percent": { "type": "integer" },
+        "bodyTempC": { "type": "number" },
+        "respiratoryRate": { "type": "integer" },
+        "glucoseMmolL": { "type": "number" },
+        "glucoseContext": { "type": "string", "enum": ["FASTING", "POST_MEAL", "RANDOM"] },
+        "hrvMs": { "type": "integer" },
+        "vo2Max": { "type": "number" },
+        "measurementTimeSlot": { "type": "string", "enum": ["MORNING", "DAY", "EVENING"] },
+        "ecgNote": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "bodyFatPercent": { "type": "number" },
+        "muscleMassKg": { "type": "number" },
+        "visceralFatRating": { "type": "integer" },
+        "bodyWaterPercent": { "type": "number" },
+        "boneMassKg": { "type": "number" },
+        "bmrKcal": { "type": "integer" },
+        "metabolicAge": { "type": "integer" },
+        "neckCm": { "type": "number" },
+        "shouldersCm": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "hipsCm": { "type": "number" },
+        "bicepsLeftCm": { "type": "number" },
+        "bicepsRightCm": { "type": "number" },
+        "forearmCm": { "type": "number" },
+        "thighLeftCm": { "type": "number" },
+        "thighRightCm": { "type": "number" },
+        "calfLeftCm": { "type": "number" },
+        "calfRightCm": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "createdAt", "updatedAt"]
+    },
+    "LabResult": {
+      "title": "LabResult",
+      "description": "Blood test biomarker or checkup result with reference range.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "markerKey": { "type": "string" },
+        "markerName": { "type": "string" },
+        "category": { "type": "string", "enum": ["CBC", "METABOLIC", "LIPIDS", "IRON", "VITAMINS", "THYROID", "ORGANS", "CUSTOM"] },
+        "value": { "type": "number" },
+        "unit": { "type": "string" },
+        "refMin": { "type": "number" },
+        "refMax": { "type": "number" },
+        "labName": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "markerKey", "markerName", "category", "value", "unit", "createdAt", "updatedAt"]
+    },
+    "WellnessLog": {
+      "title": "WellnessLog",
+      "description": "Daily wellness ratings, pain/symptoms, digestion, and lifestyle habits.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "energyLevel": { "type": "integer" },
+        "focusLevel": { "type": "integer" },
+        "fatigueLevel": { "type": "integer" },
+        "painScore": { "type": "integer" },
+        "painLocation": { "type": "string" },
+        "digestionScore": { "type": "integer" },
+        "caffeineMg": { "type": "integer" },
+        "alcoholUnits": { "type": "number" },
+        "nicotineCount": { "type": "integer" },
+        "screenTimeMinutes": { "type": "integer" },
+        "sunlightMinutes": { "type": "integer" },
+        "mindfulnessMinutes": { "type": "integer" },
+        "habitTags": { "type": "array" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "energyLevel", "focusLevel", "fatigueLevel", "painScore", "habitTags", "createdAt", "updatedAt"]
+    },
+    "MoodLog": {
+      "title": "MoodLog",
+      "description": "Mental health, mood, stress, and breathing session log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "moodScore": { "type": "integer" },
+        "stressLevel": { "type": "integer" },
+        "emotionTags": { "type": "array", "description": "Up to 10 emotion tags" },
+        "breathingTechnique": { "type": "string" },
+        "breathingMinutes": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "moodScore", "stressLevel", "emotionTags", "createdAt", "updatedAt"]
+    },
+    "CycleLog": {
+      "title": "CycleLog",
+      "description": "Women's health cycle phase and symptom log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "flowLevel": { "type": "string", "enum": ["NONE", "LIGHT", "MEDIUM", "HEAVY"] },
+        "phase": { "type": "string", "enum": ["MENSTRUAL", "FOLLICULAR", "OVULATION", "LUTEAL"] },
+        "symptoms": { "type": "array", "description": "Up to 12 symptom tags" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "flowLevel", "phase", "symptoms", "createdAt", "updatedAt"]
+    },
+    "WorkoutPlan": {
+      "title": "WorkoutPlan",
+      "description": "Saved AI-generated or customized workout plan with exercises and YouTube tutorials.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["HOME", "GYM", "STRETCH", "CARDIO", "LFK", "YOGA_PILATES", "WARMUP", "SCULPT", "DANCE", "BANDS", "KETTLEBELL", "CALISTHENICS", "RUN_WALK", "BREATH_ANTI"] },
+        "difficulty": { "type": "string", "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"] },
+        "durationMinutes": { "type": "integer" },
+        "estimatedCalories": { "type": "integer" },
+        "equipment": { "type": "string" },
+        "aiRationale": { "type": "string" },
+        "safetyNotes": { "type": "string" },
+        "source": { "type": "string", "enum": ["AI", "PRESET", "CUSTOM"] },
+        "exercises": { "type": "array", "description": "1 to 20 structured WorkoutExercise maps" },
+        "completedCount": { "type": "integer" },
+        "lastCompletedDateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "difficulty", "durationMinutes", "estimatedCalories", "equipment", "source", "exercises", "completedCount", "createdAt", "updatedAt"]
+    },
+    "WorkoutSession": {
+      "title": "WorkoutSession",
+      "description": "Completed workout or interval timer session with exercise logs, PR flags, muscle zones, volume, XP, and optional AI post-workout review.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "planId": { "type": "string" },
+        "planTitle": { "type": "string" },
+        "category": { "type": "string", "enum": ["HOME", "GYM", "STRETCH", "CARDIO", "LFK", "YOGA_PILATES", "WARMUP", "SCULPT", "DANCE", "BANDS", "KETTLEBELL", "CALISTHENICS", "RUN_WALK", "BREATH_ANTI"] },
+        "sessionKind": { "type": "string", "enum": ["PLAN", "TIMER"] },
+        "timerMode": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "caloriesBurned": { "type": "integer" },
+        "completedSets": { "type": "integer" },
+        "totalVolumeKg": { "type": "number" },
+        "feelingRating": { "type": "integer" },
+        "muscleZones": { "type": "array" },
+        "exerciseResults": { "type": "array" },
+        "prCount": { "type": "integer" },
+        "xpEarned": { "type": "integer" },
+        "note": { "type": "string" },
+        "aiReview": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "planTitle", "category", "sessionKind", "dateKey", "durationMinutes", "caloriesBurned", "completedSets", "totalVolumeKg", "feelingRating", "muscleZones", "exerciseResults", "prCount", "xpEarned", "createdAt", "updatedAt"]
+    },
+    "TrainerMeta": {
+      "title": "TrainerMeta",
+      "description": "User favorites, course days, preset counts, calendar slots, reminders, XP, streaks, badges, and auto-progression records for AI Trainer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "favoritePlanIds": { "type": "array", "description": "Up to 200 favorite plan IDs" },
+        "completedCourseDayKeys": { "type": "array", "description": "Up to 400 courseId:dayNumber keys" },
+        "presetCompletedCounts": { "type": "object", "description": "Map of preset planId to completion count" },
+        "scheduledSlots": { "type": "array", "description": "Up to 60 scheduled calendar slots" },
+        "reminderEnabled": { "type": "boolean" },
+        "reminderHour": { "type": "integer" },
+        "reminderMinute": { "type": "integer" },
+        "reminderDays": { "type": "array", "description": "Days of week 1=Mon..7=Sun" },
+        "totalXp": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "bestStreak": { "type": "integer" },
+        "lastWorkoutDateKey": { "type": "string" },
+        "unlockedBadgeIds": { "type": "array" },
+        "exerciseProgress": { "type": "object", "description": "Map of exerciseId to PR and auto-progression record" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "favoritePlanIds", "completedCourseDayKeys", "presetCompletedCounts", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and daily health goals"
+    },
+    "/users/{userId}/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "User activity and step logs"
+    },
+    "/users/{userId}/sleepLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SleepLog" },
+      "description": "User sleep duration and quality logs"
+    },
+    "/users/{userId}/waterLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WaterLog" },
+      "description": "User hydration logs"
+    },
+    "/users/{userId}/mealLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "User nutrition and meal logs"
+    },
+    "/users/{userId}/medications/{medId}": {
+      "schema": { "$ref": "#/entities/Medication" },
+      "description": "User medications and vitamin reminders"
+    },
+    "/users/{userId}/medicationIntakes/{intakeId}": {
+      "schema": { "$ref": "#/entities/MedicationIntake" },
+      "description": "User daily medication intake records"
+    },
+    "/users/{userId}/bodyMetrics/{metricId}": {
+      "schema": { "$ref": "#/entities/BodyMetric" },
+      "description": "User pulse, blood pressure, weight, and body measurements"
+    },
+    "/users/{userId}/moodLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MoodLog" },
+      "description": "User mood, stress, and breathing practice logs"
+    },
+    "/users/{userId}/cycleLogs/{logId}": {
+      "schema": { "$ref": "#/entities/CycleLog" },
+      "description": "User menstrual cycle and symptom logs"
+    },
+    "/users/{userId}/workoutPlans/{planId}": {
+      "schema": { "$ref": "#/entities/WorkoutPlan" },
+      "description": "User AI-generated, custom, and saved workout plans"
+    },
+    "/users/{userId}/workoutSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "Completed workout and interval timer sessions with PRs, muscle loads, and AI reviews"
+    },
+    "/users/{userId}/trainerMeta/{docId}": {
+      "schema": { "$ref": "#/entities/TrainerMeta" },
+      "description": "User AI Trainer favorites, course day progress, calendar schedule, reminders, streaks, XP, badges, and PRs"
+    },
+    "/users/{userId}/labResults/{resultId}": {
+      "schema": { "$ref": "#/entities/LabResult" },
+      "description": "User laboratory blood tests and checkup biomarkers"
+    },
+    "/users/{userId}/wellnessLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WellnessLog" },
+      "description": "User daily energy, focus, fatigue, pain, digestion, and habit logs"
+    }
+  }
+}
